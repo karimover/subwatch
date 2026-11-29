@@ -10,10 +10,10 @@ from subscriptions.forms import PaymentForm, ReminderForm, SubscriptionFilterFor
 from subscriptions.models import Reminder, Subscription, SubscriptionCategory
 from subscriptions.services import (
     advance_billing_date,
+    attach_currency_equivalents,
     convert_to_base,
     create_payment,
     get_exchange_rates,
-    attach_currency_equivalents,
 )
 
 
