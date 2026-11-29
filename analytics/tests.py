@@ -1,9 +1,9 @@
 from datetime import date
 from decimal import Decimal
+from unittest.mock import patch
 
 from django.contrib.auth.models import User
 from django.test import TestCase
-from unittest.mock import patch
 
 from subscriptions.models import Payment, Subscription, SubscriptionCategory
 
