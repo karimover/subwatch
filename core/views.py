@@ -9,6 +9,7 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 
 from subscriptions.models import Payment, PriceChange, Subscription
+from subscriptions.services import attach_currency_equivalents
 
 from .forms import SignupForm, UserPreferenceForm
 from .models import UserPreference
@@ -46,9 +47,12 @@ def dashboard(request):
         user=request.user, defaults={"default_currency": settings.BASE_CURRENCY}
     )
     summary = build_dashboard_summary(active_subscriptions, preference.default_currency)
-    upcoming = active_subscriptions.filter(
-        next_payment_date__range=(today - timedelta(days=7), today + timedelta(days=30))
-    )[:6]
+    upcoming = attach_currency_equivalents(
+        active_subscriptions.filter(
+            next_payment_date__range=(today - timedelta(days=7), today + timedelta(days=30))
+        )[:6],
+        preference.default_currency,
+    )
     due_soon_count = active_subscriptions.filter(
         next_payment_date__range=(today, today + timedelta(days=7))
     ).count()
@@ -57,9 +61,10 @@ def dashboard(request):
         .annotate(subscription_count=Count("id"))
         .order_by("-subscription_count", "category__name")
     )
-    latest_payments = (
+    latest_payments = attach_currency_equivalents(
         Payment.objects.filter(subscription__user=request.user)
-        .select_related("subscription", "subscription__category")[:5]
+        .select_related("subscription", "subscription__category")[:5],
+        preference.default_currency,
     )
     recent_price_changes = (
         PriceChange.objects.filter(subscription__user=request.user)
