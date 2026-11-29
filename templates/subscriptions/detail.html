@@ -22,15 +22,15 @@
         <h1>{{ subscription.name }}</h1>
         <p>{{ subscription.provider|default:'Платная подписка' }}{% if subscription.website %} · <a href="{{ subscription.website }}" target="_blank" rel="noopener">Открыть сайт ↗</a>{% endif %}</p>
     </div>
-    <div class="detail-price"><strong>{{ subscription.amount|floatformat:2 }} <small>{{ subscription.currency }}</small></strong><span>{{ subscription.get_billing_cycle_display|lower }}</span></div>
+    <div class="detail-price"><strong>{{ subscription.amount|floatformat:2 }} <small>{{ subscription.currency }}</small></strong><span>{{ subscription.get_billing_cycle_display|lower }}</span>{% if subscription.amount_in_base != None and subscription.currency != base_currency %}<small class="cell-muted">≈ {{ subscription.amount_in_base|floatformat:2 }} {{ base_currency }}</small>{% endif %}</div>
 </div>
 
 <p class="inline-feedback" data-subscription-feedback role="status" aria-live="polite"></p>
 
 <div class="detail-metrics-grid reveal">
     <div class="mini-metric"><span>Следующее списание</span><strong>{{ subscription.next_payment_date|date:'d.m.Y' }}</strong><small>{% if subscription.days_until_payment < 0 %}Просрочено на {{ subscription.days_until_payment|stringformat:'d'|slice:'1:' }} дн.{% elif subscription.days_until_payment == 0 %}Сегодня{% elif subscription.days_until_payment == 1 %}Завтра{% else %}Через {{ subscription.days_until_payment }} дн.{% endif %}</small></div>
-    <div class="mini-metric"><span>В месяц</span><strong>{{ subscription.monthly_amount|floatformat:2 }} {{ subscription.currency }}</strong><small>нормализованный эквивалент</small></div>
-    <div class="mini-metric"><span>За год</span><strong>{{ subscription.annual_amount|floatformat:2 }} {{ subscription.currency }}</strong><small>при текущей стоимости</small></div>
+    <div class="mini-metric"><span>В месяц</span><strong>{{ subscription.monthly_amount|floatformat:2 }} {{ subscription.currency }}</strong>{% if subscription.monthly_amount_in_base != None and subscription.currency != base_currency %}<small>≈ {{ subscription.monthly_amount_in_base|floatformat:2 }} {{ base_currency }}</small>{% endif %}<small>эквивалент за месяц</small></div>
+    <div class="mini-metric"><span>За год</span><strong>{{ subscription.annual_amount|floatformat:2 }} {{ subscription.currency }}</strong>{% if subscription.annual_amount_in_base != None and subscription.currency != base_currency %}<small>≈ {{ subscription.annual_amount_in_base|floatformat:2 }} {{ base_currency }}</small>{% endif %}<small>при текущей стоимости</small></div>
     <div class="mini-metric"><span>Автопродление</span><strong>{% if subscription.auto_renew %}Включено{% else %}Отключено{% endif %}</strong><small>{{ subscription.get_status_display }}</small></div>
 </div>
 
@@ -44,7 +44,7 @@
                         <thead><tr><th>Дата</th><th>Статус</th><th>Комментарий</th><th class="text-end">Сумма</th></tr></thead>
                         <tbody>
                         {% for payment in payments %}
-                            <tr><td>{{ payment.paid_at|date:'d.m.Y' }}</td><td><span class="status-pill status-{{ payment.status }}">{{ payment.get_status_display }}</span></td><td>{{ payment.note|default:'—' }}</td><td class="text-end"><strong>{{ payment.amount|floatformat:2 }} {{ payment.currency }}</strong>{% if payment.normalized_amount %}<small class="cell-muted d-block">≈ {{ payment.normalized_amount|floatformat:2 }} {{ payment.normalized_currency }} · курс на {{ payment.exchange_rate_date|date:'d.m.Y' }}</small>{% endif %}</td></tr>
+                            <tr><td>{{ payment.paid_at|date:'d.m.Y' }}</td><td><span class="status-pill status-{{ payment.status }}">{{ payment.get_status_display }}</span></td><td>{{ payment.note|default:'—' }}</td><td class="text-end"><strong>{{ payment.amount|floatformat:2 }} {{ payment.currency }}</strong>{% if payment.amount_in_base != None and payment.currency != base_currency %}<small class="cell-muted d-block">≈ {{ payment.amount_in_base|floatformat:2 }} {{ base_currency }} · справочный пересчёт</small>{% endif %}</td></tr>
                         {% endfor %}
                         </tbody>
                     </table>
