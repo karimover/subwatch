@@ -4,16 +4,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#080c0a">
-    <meta name="description" content="SubWatch — контроль подписок, регулярных расходов и предстоящих списаний в одном месте.">
+    <meta name="theme-color" content="#f5f6f7">
+    <meta name="description" content="SubWatch — учебное веб-приложение для учёта подписок и регулярных платежей.">
     <link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
-    <title>{% block title %}SubWatch — контроль подписок{% endblock %}</title>
+    <title>{% block title %}SubWatch — учёт подписок{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="{% static 'css/app.css' %}" rel="stylesheet">
-    <link href="{% static 'css/brand.css' %}" rel="stylesheet">
     {% block extra_head %}{% endblock %}
 </head>
 <body class="{% if user.is_authenticated %}authenticated{% else %}guest{% endif %}">
@@ -21,8 +20,8 @@
     {% if user.is_authenticated %}
     <aside class="sidebar" id="appSidebar" aria-label="Основная навигация">
         <a class="brand-mark" href="{% url 'dashboard' %}" aria-label="SubWatch — обзор">
-            <span class="brand-icon"><img src="{% static 'img/subwatch-mark.svg' %}" alt=""></span>
-            <span class="brand-lockup"><strong>subwatch<span class="brand-word-dot">.</span></strong><small>YOUR MONEY, IN SYNC</small></span>
+            <span class="brand-icon" aria-hidden="true">S</span>
+            <span class="brand-lockup"><strong>SubWatch</strong><small>УЧЁТ ПОДПИСОК</small></span>
         </a>
 
         <div class="sidebar-section-label">Рабочее пространство</div>
@@ -69,13 +68,13 @@
     <header class="public-header">
         <div class="public-header-inner">
             <a class="brand-mark" href="{% url 'landing' %}" aria-label="SubWatch — главная">
-                <span class="brand-icon"><img src="{% static 'img/subwatch-mark.svg' %}" alt=""></span>
-                <span class="brand-lockup"><strong>subwatch<span class="brand-word-dot">.</span></strong><small>YOUR MONEY, IN SYNC</small></span>
+                <span class="brand-icon" aria-hidden="true">S</span>
+                <span class="brand-lockup"><strong>SubWatch</strong><small>УЧЁТ ПОДПИСОК</small></span>
             </a>
             <nav class="public-nav" aria-label="Навигация">
                 <a href="{% url 'landing' %}#features">Возможности</a>
                 <a href="{% url 'login' %}">Войти</a>
-                <a class="btn btn-primary" href="{% url 'signup' %}">Начать бесплатно <span aria-hidden="true">↗</span></a>
+                <a class="btn btn-primary" href="{% url 'signup' %}">Регистрация</a>
             </nav>
         </div>
     </header>
@@ -97,7 +96,7 @@
                 </span>
             </div>
             <div class="topbar-right">
-                <span class="workspace-label">Ваши данные синхронизированы</span>
+                <span class="workspace-label">Личный кабинет</span>
             </div>
         </header>
         {% endif %}
@@ -120,13 +119,12 @@
 
         <footer class="app-footer">
             <span>© {% now "Y" %} SubWatch</span>
-            <span>Меньше хаоса. Больше контроля.</span>
+            <span>Учебный веб-проект · Учёт регулярных платежей</span>
         </footer>
     </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{% static 'js/app.js' %}"></script>
-<script src="{% static 'js/brand.js' %}"></script>
 {% block extra_js %}{% endblock %}
 </body>
 </html>
