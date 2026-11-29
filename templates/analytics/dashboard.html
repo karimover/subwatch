@@ -1,27 +1,70 @@
 {% extends 'base.html' %}
 {% block title %}Аналитика — SubWatch{% endblock %}
 {% block content %}
-<div class="page-heading"><div class="section-kicker">ФИНАНСОВЫЙ ОБЗОР</div><h1>Аналитика расходов</h1><p>Фактические платежи, сохранённые в {{ analytics.currency }} при их регистрации.</p></div>
+<div class="page-heading reveal">
+    <div class="section-kicker">ФИНАНСОВАЯ КАРТИНА</div>
+    <h1>Аналитика расходов</h1>
+    <p>История реальных платежей и то, как распределяются регулярные расходы в {{ analytics.currency }}.</p>
+</div>
+
 <div class="stats-grid analytics-stats">
-    <article class="stat-card stat-card-highlight"><div class="stat-label">Всего оплачено</div><div class="stat-value">{{ analytics.total_spent|floatformat:2 }} <small>{{ analytics.currency }}</small></div><div class="stat-note">за всю сохранённую историю</div></article>
-    <article class="stat-card"><div class="stat-label">Количество платежей</div><div class="stat-value">{{ analytics.payment_count }}</div><div class="stat-note">успешные операции с курсом</div></article>
-    <article class="stat-card"><div class="stat-label">Средний платёж</div><div class="stat-value">{{ analytics.average_payment|floatformat:2 }} <small>{{ analytics.currency }}</small></div><div class="stat-note">среднее по истории платежей</div></article>
+    <article class="stat-card stat-card-highlight reveal">
+        <div class="stat-label">Всего оплачено</div>
+        <div class="stat-value">{{ analytics.total_spent|floatformat:2 }} <small>{{ analytics.currency }}</small></div>
+        <div class="stat-note">за всю сохранённую историю</div>
+    </article>
+    <article class="stat-card reveal reveal-delay-1">
+        <div class="stat-label">Количество платежей</div>
+        <div class="stat-value">{{ analytics.payment_count }}</div>
+        <div class="stat-note">успешные операции с курсом</div>
+    </article>
+    <article class="stat-card reveal reveal-delay-2">
+        <div class="stat-label">Средний платёж</div>
+        <div class="stat-value">{{ analytics.average_payment|floatformat:2 }} <small>{{ analytics.currency }}</small></div>
+        <div class="stat-note">среднее по истории платежей</div>
+    </article>
 </div>
+
 {% if analytics.payment_count %}
-<div class="content-grid analytics-grid">
-    <section class="panel chart-panel"><div class="panel-heading"><div><div class="section-kicker">ДИНАМИКА</div><h2>Расходы по месяцам</h2></div><span class="chart-period">6 месяцев</span></div><div class="chart-wrap"><canvas id="monthlyChart" aria-label="Расходы по месяцам" role="img"></canvas></div></section>
-    <section class="panel chart-panel"><div class="panel-heading"><div><div class="section-kicker">СТРУКТУРА</div><h2>По категориям</h2></div></div><div class="chart-wrap chart-doughnut-wrap"><canvas id="categoryChart" aria-label="Расходы по категориям" role="img"></canvas></div></section>
-</div>
-<section class="panel top-services-panel"><div class="panel-heading"><div><div class="section-kicker">РАСХОДЫ НА СЕРВИСЫ</div><h2>Самые затратные подписки</h2></div></div><div class="top-service-list">{% for row in analytics.top_services %}<div class="top-service-row"><span>{{ forloop.counter|stringformat:'02d' }}</span><strong>{{ row.name }}</strong><b>{{ row.total|floatformat:2 }} {{ analytics.currency }}</b></div>{% endfor %}</div></section>
-{{ analytics.monthly_labels|json_script:'monthly-labels' }}
-{{ analytics.monthly_values|json_script:'monthly-values' }}
-{{ analytics.category_labels|json_script:'category-labels' }}
-{{ analytics.category_values|json_script:'category-values' }}
+    <div class="content-grid analytics-grid">
+        <section class="panel chart-panel reveal">
+            <div class="panel-heading">
+                <div><div class="section-kicker">ДИНАМИКА</div><h2>Расходы по месяцам</h2></div>
+                <span class="chart-period">Последние 6 месяцев</span>
+            </div>
+            <div class="chart-wrap"><canvas id="monthlyChart" aria-label="Расходы по месяцам" role="img"></canvas></div>
+        </section>
+        <section class="panel chart-panel reveal reveal-delay-1">
+            <div class="panel-heading"><div><div class="section-kicker">СТРУКТУРА</div><h2>По категориям</h2></div></div>
+            <div class="chart-wrap chart-doughnut-wrap"><canvas id="categoryChart" aria-label="Расходы по категориям" role="img"></canvas></div>
+        </section>
+    </div>
+
+    <section class="panel top-services-panel reveal">
+        <div class="panel-heading"><div><div class="section-kicker">РАСХОДЫ НА СЕРВИСЫ</div><h2>Самые затратные подписки</h2></div></div>
+        <div class="top-service-list">
+            {% for row in analytics.top_services %}
+                <div class="top-service-row"><span>{{ forloop.counter|stringformat:'02d' }}</span><strong>{{ row.name }}</strong><b>{{ row.total|floatformat:2 }} {{ analytics.currency }}</b></div>
+            {% endfor %}
+        </div>
+    </section>
+
+    {{ analytics.monthly_labels|json_script:'monthly-labels' }}
+    {{ analytics.monthly_values|json_script:'monthly-values' }}
+    {{ analytics.category_labels|json_script:'category-labels' }}
+    {{ analytics.category_values|json_script:'category-values' }}
 {% else %}
-<div class="panel empty-state analytics-empty"><span>▥</span><h3>Для аналитики пока недостаточно данных</h3><p>Добавь подписки и записывай фактические платежи. После этого здесь появятся графики расходов.</p><a class="btn btn-primary" href="{% url 'subscription_list' %}">Перейти к подпискам</a></div>
+    <div class="panel empty-state analytics-empty reveal">
+        <span>▥</span>
+        <h3>Для аналитики пока недостаточно данных</h3>
+        <p>Добавь подписки и записывай фактические платежи. После этого здесь появятся графики расходов.</p>
+        <a class="btn btn-primary" href="{% url 'subscription_list' %}">Перейти к подпискам</a>
+    </div>
 {% endif %}
 {% endblock %}
-{% block extra_js %}{% if analytics.payment_count %}
+
+{% block extra_js %}
+{% if analytics.payment_count %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
 <script>
 (() => {
@@ -29,19 +72,94 @@
     const monthly = JSON.parse(document.getElementById('monthly-values').textContent);
     const categoryLabels = JSON.parse(document.getElementById('category-labels').textContent);
     const categoryValues = JSON.parse(document.getElementById('category-values').textContent);
-    const textColor = '#7d8792';
-    const gridColor = 'rgba(31,40,51,.09)';
     const currency = '{{ analytics.currency|escapejs }}';
-    new Chart(document.getElementById('monthlyChart'), {
+    const textColor = '#91a08d';
+    const gridColor = 'rgba(214, 234, 207, .075)';
+    const palette = ['#c5f36b', '#8bd6a3', '#b9a1ee', '#e7c57e', '#75bde0', '#e49a9c', '#9caa95'];
+
+    Chart.defaults.color = textColor;
+    Chart.defaults.font.family = 'Inter, sans-serif';
+    Chart.defaults.font.size = 10;
+    Chart.defaults.plugins.legend.labels.usePointStyle = true;
+    Chart.defaults.plugins.legend.labels.boxWidth = 7;
+
+    const monthlyCanvas = document.getElementById('monthlyChart');
+    const monthlyContext = monthlyCanvas.getContext('2d');
+    const monthlyGradient = monthlyContext.createLinearGradient(0, 0, 0, 280);
+    monthlyGradient.addColorStop(0, 'rgba(197, 243, 107, .9)');
+    monthlyGradient.addColorStop(1, 'rgba(108, 153, 65, .26)');
+
+    new Chart(monthlyCanvas, {
         type: 'bar',
-        data: { labels, datasets: [{ label: `Расходы, ${currency}`, data: monthly, borderRadius: 7, backgroundColor: 'rgba(183,40,60,.72)', hoverBackgroundColor: '#b7283c', maxBarThickness: 38 }] },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => `${ctx.parsed.y.toFixed(2)} ${currency}` } } }, scales: { x: { grid: { display: false }, ticks: { color: textColor } }, y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor } } } }
+        data: {
+            labels,
+            datasets: [{
+                label: `Расходы, ${currency}`,
+                data: monthly,
+                borderRadius: 8,
+                borderSkipped: false,
+                backgroundColor: monthlyGradient,
+                hoverBackgroundColor: '#d7ff8e',
+                maxBarThickness: 42,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 950, easing: 'easeOutQuart' },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1a241b',
+                    borderColor: 'rgba(197,243,107,.2)',
+                    borderWidth: 1,
+                    titleColor: '#eff7e9',
+                    bodyColor: '#c5f36b',
+                    padding: 12,
+                    displayColors: false,
+                    callbacks: { label: (ctx) => `${ctx.parsed.y.toFixed(2)} ${currency}` }
+                }
+            },
+            scales: {
+                x: { grid: { display: false }, border: { display: false }, ticks: { color: textColor, padding: 8 } },
+                y: { beginAtZero: true, grid: { color: gridColor }, border: { display: false }, ticks: { color: textColor, padding: 10 } }
+            }
+        }
     });
+
     new Chart(document.getElementById('categoryChart'), {
         type: 'doughnut',
-        data: { labels: categoryLabels, datasets: [{ data: categoryValues, backgroundColor: ['#b7283c','#7f9d8d','#d0ae72','#8d98a5','#a47f83','#aeb7bf','#697684'], borderWidth: 0, hoverOffset: 5 }] },
-        options: { responsive: true, maintainAspectRatio: false, cutout: '70%', plugins: { legend: { position: 'bottom', labels: { color: textColor, padding: 18, usePointStyle: true, pointStyle: 'circle' } }, tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.parsed.toFixed(2)} ${currency}` } } } }
+        data: {
+            labels: categoryLabels,
+            datasets: [{
+                data: categoryValues,
+                backgroundColor: palette,
+                borderColor: '#111713',
+                borderWidth: 4,
+                hoverOffset: 8,
+                spacing: 3,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '73%',
+            animation: { animateRotate: true, duration: 1000, easing: 'easeOutQuart' },
+            plugins: {
+                legend: { position: 'bottom', labels: { color: textColor, padding: 19, usePointStyle: true, pointStyle: 'circle' } },
+                tooltip: {
+                    backgroundColor: '#1a241b',
+                    borderColor: 'rgba(197,243,107,.2)',
+                    borderWidth: 1,
+                    titleColor: '#eff7e9',
+                    bodyColor: '#c5f36b',
+                    padding: 12,
+                    callbacks: { label: (ctx) => `${ctx.label}: ${ctx.parsed.toFixed(2)} ${currency}` }
+                }
+            }
+        }
     });
 })();
 </script>
-{% endif %}{% endblock %}
+{% endif %}
+{% endblock %}
