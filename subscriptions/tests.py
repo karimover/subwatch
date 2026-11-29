@@ -13,6 +13,7 @@ from subscriptions.services import (
     convert_to_base,
     create_payment,
     get_exchange_rates,
+    attach_currency_equivalents,
 )
 
 
@@ -46,6 +47,25 @@ class BillingCalculationTests(TestCase):
     def test_currency_conversion_uses_inverse_base_rate(self):
         converted = convert_to_base(Decimal("11.00"), "USD", "EUR", {"EUR": Decimal("1"), "USD": Decimal("1.10")})
         self.assertEqual(converted, Decimal("10.00"))
+
+    @patch("subscriptions.services.get_exchange_rates")
+    def test_subscription_can_show_equivalent_in_account_currency(self, mocked_rates):
+        category = SubscriptionCategory.objects.get(slug="music")
+        subscription = Subscription.objects.create(
+            user=User.objects.create_user(username="currency-view", password="safe-test-password"),
+            category=category,
+            name="Music plan",
+            amount=Decimal("10.00"),
+            currency="EUR",
+            billing_cycle=Subscription.BillingCycle.MONTHLY,
+            next_payment_date=date(2026, 12, 1),
+        )
+        mocked_rates.return_value = {"RUB": Decimal("1"), "EUR": Decimal("0.01")}
+
+        result = attach_currency_equivalents([subscription], "RUB")
+
+        self.assertEqual(result[0].amount_in_base, Decimal("1000.00"))
+        self.assertEqual(result[0].base_currency, "RUB")
 
     @patch("subscriptions.services.requests.get")
     def test_exchange_rates_are_loaded_and_saved(self, mocked_get):
