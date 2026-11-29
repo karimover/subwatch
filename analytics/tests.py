@@ -3,6 +3,7 @@ from decimal import Decimal
 
 from django.contrib.auth.models import User
 from django.test import TestCase
+from unittest.mock import patch
 
 from subscriptions.models import Payment, Subscription, SubscriptionCategory
 
@@ -49,6 +50,29 @@ class PaymentAnalyticsTests(TestCase):
         self.assertEqual(result["category_values"], [19.98])
         self.assertEqual(len(result["monthly_labels"]), 6)
 
+    @patch("analytics.services.get_exchange_rates")
+    def test_analytics_converts_old_payments_after_account_currency_changes(self, mocked_rates):
+        Payment.objects.create(
+            subscription=self.subscription,
+            amount=Decimal("9.99"),
+            currency="EUR",
+            paid_at=date(2026, 11, 5),
+            normalized_amount=Decimal("9.99"),
+            normalized_currency="EUR",
+        )
+        mocked_rates.return_value = {
+            "RUB": Decimal("1"),
+            "EUR": Decimal("0.01"),
+        }
+
+        result = build_payment_analytics(self.user, "RUB")
+
+        self.assertEqual(mocked_rates.call_args.args, ("RUB", {"EUR"}))
+        self.assertEqual(result["payment_count"], 1)
+        self.assertEqual(result["total_spent"], 999.0)
+        self.assertEqual(result["average_payment"], 999.0)
+        self.assertEqual(result["category_values"], [999.0])
+
     def test_analytics_ignores_failed_and_unconverted_payments(self):
         Payment.objects.create(
             subscription=self.subscription,
@@ -68,7 +92,8 @@ class PaymentAnalyticsTests(TestCase):
             normalized_currency="EUR",
         )
 
-        result = build_payment_analytics(self.user, "EUR")
+        with patch("analytics.services.get_exchange_rates", return_value={"EUR": Decimal("1")}):
+            result = build_payment_analytics(self.user, "EUR")
 
         self.assertEqual(result["payment_count"], 0)
         self.assertEqual(result["total_spent"], 0.0)
