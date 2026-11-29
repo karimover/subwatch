@@ -810,3 +810,99 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: .65; }
     .public-header-inner { width: calc(100% - 28px); }
     .public-nav { gap: 10px; }
 }
+
+
+/* SubWatch project pages */
+.project-intro {
+    max-width: 900px;
+    padding: 54px 0 42px;
+    margin-bottom: 38px;
+    border-bottom: 1px solid var(--border);
+}
+.project-intro h1 {
+    max-width: 850px;
+    margin: 13px 0 16px;
+    color: #252c35;
+    font: 700 clamp(32px, 4.4vw, 50px)/1.16 "Manrope", sans-serif;
+    letter-spacing: -.055em;
+}
+.project-intro > p {
+    max-width: 760px;
+    margin: 0 0 12px;
+    color: #68727f;
+    font-size: 13px;
+    line-height: 1.8;
+}
+.project-intro > .project-intro-note {
+    color: #8a929c;
+    font-size: 11px;
+}
+.project-actions { margin-top: 22px; }
+.project-section { margin-bottom: 38px; }
+.project-section-heading { margin-bottom: 17px; }
+.project-section-heading h2 {
+    margin: 5px 0 6px;
+    color: #303943;
+    font: 700 22px/1.25 "Manrope", sans-serif;
+    letter-spacing: -.04em;
+}
+.project-section-heading p {
+    margin: 0;
+    color: #858e99;
+    font-size: 11px;
+}
+.project-section .feature-card { min-height: 190px; }
+.project-section .feature-icon {
+    width: auto;
+    height: auto;
+    display: inline-block;
+    margin-bottom: 14px;
+    background: transparent;
+    color: var(--brand);
+    font: 700 11px/1 "Inter", sans-serif;
+}
+.project-section .feature-card h3 { font-size: 13px; }
+.project-section .feature-card p { font-size: 11px; line-height: 1.7; }
+.project-tech-note {
+    margin: 14px 0 0;
+    color: #858e99;
+    font-size: 10px;
+    line-height: 1.7;
+}
+.project-workflow {
+    max-width: 1050px;
+    padding: 26px 0 12px;
+    margin-bottom: 22px;
+    border-top: 1px solid var(--border);
+}
+.project-workflow ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    padding: 0;
+    margin: 18px 0 0;
+    list-style: none;
+    counter-reset: workflow;
+}
+.project-workflow li {
+    padding-top: 10px;
+    border-top: 2px solid var(--border-strong);
+    color: #68727f;
+    font-size: 11px;
+    line-height: 1.7;
+    counter-increment: workflow;
+}
+.project-workflow li::before {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--brand);
+    content: "0" counter(workflow);
+    font-size: 10px;
+    font-weight: 700;
+}
+@media (max-width: 650px) {
+    .project-intro { padding: 30px 0 28px; margin-bottom: 27px; }
+    .project-intro h1 { font-size: 31px; }
+    .project-section .feature-card { min-height: 0; }
+    .project-workflow ol { grid-template-columns: 1fr; gap: 13px; }
+}
