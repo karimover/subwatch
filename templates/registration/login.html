@@ -2,9 +2,13 @@
 {% block title %}Вход — SubWatch{% endblock %}
 {% block content %}
 <div class="auth-layout">
-    <div class="auth-aside"><div class="eyebrow"><span class="eyebrow-dot"></span> С возвращением</div><h1>Все регулярные платежи <span>в одном месте.</span></h1><p>Следите за датами продления, историей платежей и общей стоимостью подписок.</p></div>
+    <div class="auth-aside">
+        <div class="section-kicker">SUBWATCH · УЧЕБНЫЙ ПРОЕКТ</div>
+        <h1>Вход в <span>личный кабинет.</span></h1>
+        <p>После входа доступны список подписок, предстоящие платежи, история оплат, напоминания и аналитика расходов.</p>
+    </div>
     <div class="form-card auth-card">
-        <div class="form-card-head"><span class="section-kicker">Аккаунт</span><h2>Войти в SubWatch</h2><p>Введите логин и пароль.</p></div>
+        <div class="form-card-head"><span class="section-kicker">Учётная запись</span><h2>Войти в SubWatch</h2><p>Введите логин и пароль.</p></div>
         {% if form.errors %}<div class="form-error-summary">Не удалось войти. Проверьте логин и пароль.</div>{% endif %}
         <form method="post" novalidate>{% csrf_token %}
             <div class="field-block"><label for="id_username">Логин</label><input class="form-control" type="text" name="username" id="id_username" autocomplete="username" required autofocus></div>
@@ -12,7 +16,7 @@
             <input type="hidden" name="next" value="{{ next }}">
             <button class="btn btn-primary w-100 btn-lg mt-2" type="submit">Войти</button>
         </form>
-        <p class="auth-switch">Нет аккаунта? <a href="{% url 'signup' %}">Зарегистрироваться</a></p>
+        <p class="auth-switch">Нет учётной записи? <a href="{% url 'signup' %}">Зарегистрироваться</a></p>
     </div>
 </div>
 {% endblock %}
