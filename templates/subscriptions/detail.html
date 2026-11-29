@@ -12,7 +12,7 @@
     </div>
 </div>
 
-<div class="detail-hero panel reveal">
+<div class="detail-hero panel">
     <div class="detail-service-mark" style="--category-color: {{ subscription.category.color }}">{{ subscription.name|first|upper }}</div>
     <div class="detail-title-block">
         <div class="detail-meta">
@@ -27,7 +27,7 @@
 
 <p class="inline-feedback" data-subscription-feedback role="status" aria-live="polite"></p>
 
-<div class="detail-metrics-grid reveal">
+<div class="detail-metrics-grid">
     <div class="mini-metric"><span>Следующее списание</span><strong>{{ subscription.next_payment_date|date:'d.m.Y' }}</strong><small>{% if subscription.days_until_payment < 0 %}Просрочено на {{ subscription.days_until_payment|stringformat:'d'|slice:'1:' }} дн.{% elif subscription.days_until_payment == 0 %}Сегодня{% elif subscription.days_until_payment == 1 %}Завтра{% else %}Через {{ subscription.days_until_payment }} дн.{% endif %}</small></div>
     <div class="mini-metric"><span>В месяц</span><strong>{{ subscription.monthly_amount|floatformat:2 }} {{ subscription.currency }}</strong>{% if subscription.monthly_amount_in_base != None and subscription.currency != base_currency %}<small>≈ {{ subscription.monthly_amount_in_base|floatformat:2 }} {{ base_currency }}</small>{% endif %}<small>эквивалент за месяц</small></div>
     <div class="mini-metric"><span>За год</span><strong>{{ subscription.annual_amount|floatformat:2 }} {{ subscription.currency }}</strong>{% if subscription.annual_amount_in_base != None and subscription.currency != base_currency %}<small>≈ {{ subscription.annual_amount_in_base|floatformat:2 }} {{ base_currency }}</small>{% endif %}<small>при текущей стоимости</small></div>
@@ -36,7 +36,7 @@
 
 <div class="content-grid detail-content-grid">
     <div class="detail-main-column">
-        <section class="panel reveal">
+        <section class="panel">
             <div class="panel-heading"><div><div class="section-kicker">ИСТОРИЯ СПИСАНИЙ</div><h2>Платежи</h2></div><a class="text-link" href="{% url 'payment_create' subscription.pk %}">Добавить платёж ↗</a></div>
             {% if payments %}
                 <div class="table-responsive">
@@ -54,7 +54,7 @@
             {% endif %}
         </section>
 
-        <section class="panel reveal reveal-delay-1">
+        <section class="panel">
             <div class="panel-heading"><div><div class="section-kicker">ИЗМЕНЕНИЕ ТАРИФА</div><h2>История стоимости</h2></div></div>
             {% if price_changes %}
                 <div class="change-list">{% for change in price_changes %}<div class="change-item"><div><strong>{{ change.changed_at|date:'d.m.Y' }}</strong><small>Изменение цены</small></div><div class="change-prices"><del>{{ change.old_amount }} {{ change.old_currency }}</del><strong>{{ change.new_amount }} {{ change.new_currency }}</strong></div></div>{% endfor %}</div>
@@ -64,12 +64,12 @@
         </section>
 
         {% if subscription.notes %}
-            <section class="panel notes-panel reveal"><div class="section-kicker">ЗАМЕТКИ</div><p>{{ subscription.notes|linebreaksbr }}</p></section>
+            <section class="panel notes-panel"><div class="section-kicker">ЗАМЕТКИ</div><p>{{ subscription.notes|linebreaksbr }}</p></section>
         {% endif %}
     </div>
 
     <aside class="detail-side-column">
-        <section class="panel side-form-panel reveal">
+        <section class="panel side-form-panel">
             <div class="section-kicker">БЫСТРОЕ ДЕЙСТВИЕ</div><h2>Записать платёж</h2>
             <p class="panel-description">После успешной оплаты следующая дата списания сдвинется автоматически.</p>
             <form method="post" action="{% url 'payment_create' subscription.pk %}" novalidate>{% csrf_token %}
@@ -80,7 +80,7 @@
             </form>
         </section>
 
-        <section class="panel side-form-panel reveal reveal-delay-1">
+        <section class="panel side-form-panel">
             <div class="section-kicker">НЕ ПРОПУСТИ ОПЛАТУ</div><h2>Напоминания</h2>
             {% for reminder in reminders %}
                 <div class="reminder-rule"><span>{% if reminder.is_enabled %}●{% else %}○{% endif %} За {{ reminder.days_before }} дн.</span><form method="post" action="{% url 'reminder_delete' subscription.pk reminder.pk %}">{% csrf_token %}<button type="submit" class="icon-button" aria-label="Удалить напоминание">×</button></form></div>
