@@ -47,14 +47,14 @@
             <div><div class="section-kicker">БЛИЖАЙШИЕ ДАТЫ</div><h2>Предстоящие платежи</h2></div>
             <a class="text-link" href="{% url 'subscription_list' %}">Все подписки →</a>
         </div>
-        <p class="panel-description">В ближайшие 30 дней. За следующие 7 дней: {{ due_soon_count }}.</p>
+        <p class="panel-description">В списке — платежи за последние 7 дней и следующие 30 дней. В ближайшие 7 дней: {{ due_soon_count }}.</p>
         {% if upcoming %}
             <div class="upcoming-list">
                 {% for subscription in upcoming %}
                     <a class="upcoming-item" href="{% url 'subscription_detail' subscription.pk %}">
                         <span class="category-dot" style="--category-color: {{ subscription.category.color }}"></span>
                         <span class="upcoming-name"><strong>{{ subscription.name }}</strong><small>{{ subscription.category.name }}</small></span>
-                        <span class="upcoming-date">{% if subscription.days_until_payment == 0 %}Сегодня{% elif subscription.days_until_payment == 1 %}Завтра{% else %}{{ subscription.next_payment_date|date:'d.m' }}{% endif %}</span>
+                        <span class="upcoming-date">{% if subscription.days_until_payment < 0 %}Просрочено на {{ subscription.days_until_payment|stringformat:'d'|slice:'1:' }} дн.{% elif subscription.days_until_payment == 0 %}Сегодня{% elif subscription.days_until_payment == 1 %}Завтра{% else %}{{ subscription.next_payment_date|date:'d.m' }}{% endif %}</span>
                         <strong class="upcoming-amount">{{ subscription.amount|floatformat:2 }} {{ subscription.currency }}</strong>
                     </a>
                 {% endfor %}
