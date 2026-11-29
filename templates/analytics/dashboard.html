@@ -14,9 +14,9 @@
         <div class="stat-note">за всю сохранённую историю</div>
     </article>
     <article class="stat-card reveal reveal-delay-1">
-        <div class="stat-label">Количество платежей</div>
+        <div class="stat-label">Платежей учтено</div>
         <div class="stat-value">{{ analytics.payment_count }}</div>
-        <div class="stat-note">успешные операции с курсом</div>
+        <div class="stat-note">оплаченные записи с доступным курсом</div>
     </article>
     <article class="stat-card reveal reveal-delay-2">
         <div class="stat-label">Средний платёж</div>
@@ -24,6 +24,10 @@
         <div class="stat-note">среднее по истории платежей</div>
     </article>
 </div>
+
+{% if analytics.unconverted_currencies %}
+<div class="notice-banner"><span>ⓘ</span><div>Не удалось пересчитать некоторые записи из валют: {{ analytics.unconverted_currencies|join:', ' }}. Они не включены в графики и общие суммы.</div></div>
+{% endif %}
 
 {% if analytics.payment_count %}
     <div class="content-grid analytics-grid">
