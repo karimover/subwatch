@@ -906,3 +906,16 @@ input[type="date"]::-webkit-calendar-picker-indicator { opacity: .65; }
     .project-section .feature-card { min-height: 0; }
     .project-workflow ol { grid-template-columns: 1fr; gap: 13px; }
 }
+
+
+/* Currency equivalents */
+.upcoming-amount-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+    min-width: 91px;
+    text-align: right;
+}
+.upcoming-amount-wrap .upcoming-amount { min-width: 0; }
+.upcoming-amount-wrap .cell-muted { margin-top: 0; font-size: 9px; }
