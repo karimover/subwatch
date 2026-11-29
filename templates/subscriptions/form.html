@@ -1,8 +1,13 @@
 {% extends 'base.html' %}
 {% block title %}{{ page_title }} — SubWatch{% endblock %}
 {% block content %}
-<div class="page-heading"><a class="back-link" href="{% if subscription %}{% url 'subscription_detail' subscription.pk %}{% else %}{% url 'subscription_list' %}{% endif %}">← Назад</a><div class="section-kicker">УПРАВЛЕНИЕ ПОДПИСКАМИ</div><h1>{{ page_title }}</h1><p>Укажи сумму, период оплаты и дату следующего списания.</p></div>
-<div class="form-card subscription-form-card">
+<div class="page-heading reveal">
+    <a class="back-link" href="{% if subscription %}{% url 'subscription_detail' subscription.pk %}{% else %}{% url 'subscription_list' %}{% endif %}">← Назад</a>
+    <div class="section-kicker">УПРАВЛЕНИЕ ПОДПИСКАМИ</div>
+    <h1>{{ page_title }}</h1>
+    <p>Укажи сумму, период оплаты и дату следующего списания.</p>
+</div>
+<div class="form-card subscription-form-card reveal">
     <form method="post" novalidate>{% csrf_token %}
         {% if form.non_field_errors %}<div class="form-error-summary">{{ form.non_field_errors }}</div>{% endif %}
         <div class="form-section-title">Основная информация</div>
@@ -16,7 +21,7 @@
                 </div>
             {% endfor %}
         </div>
-        <div class="form-actions"><a href="{% if subscription %}{% url 'subscription_detail' subscription.pk %}{% else %}{% url 'subscription_list' %}{% endif %}" class="btn btn-ghost">Отмена</a><button class="btn btn-primary" type="submit">Сохранить подписку</button></div>
+        <div class="form-actions"><a href="{% if subscription %}{% url 'subscription_detail' subscription.pk %}{% else %}{% url 'subscription_list' %}{% endif %}" class="btn btn-ghost">Отмена</a><button class="btn btn-primary" type="submit">Сохранить подписку <span aria-hidden="true">↗</span></button></div>
     </form>
 </div>
 {% endblock %}
