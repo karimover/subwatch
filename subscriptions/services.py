@@ -133,6 +133,28 @@ def convert_to_base(amount: Decimal, source_currency: str, base_currency: str, b
     return (amount / rate).quantize(Decimal("0.01"))
 
 
+def attach_currency_equivalents(records, base_currency: str, amount_fields=("amount",)):
+    """Attach display-only amounts converted into the selected account currency."""
+    records = list(records)
+    if not records:
+        return records
+
+    rates = get_exchange_rates(
+        base_currency,
+        {record.currency for record in records},
+    )
+    for record in records:
+        record.base_currency = base_currency
+        for field_name in amount_fields:
+            amount = getattr(record, field_name)
+            setattr(
+                record,
+                f"{field_name}_in_base",
+                convert_to_base(amount, record.currency, base_currency, rates),
+            )
+    return records
+
+
 @transaction.atomic
 def create_payment(subscription: Subscription, payment_form, base_currency: str) -> Payment:
     """Persist a payment, capture its conversion and advance the next due date."""
