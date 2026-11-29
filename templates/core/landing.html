@@ -1,128 +1,53 @@
 {% extends 'base.html' %}
-{% block title %}SubWatch — подписки под контролем{% endblock %}
+{% block title %}SubWatch — учебный проект по учёту подписок{% endblock %}
 {% block content %}
-<section class="landing-hero">
-    <div class="landing-copy reveal">
-        <div class="eyebrow"><span class="eyebrow-dot"></span> ТВОИ ПОДПИСКИ. ТВОИ ПРАВИЛА.</div>
-        <h1>Подписки под контролем.<br><span>Деньги — тоже.</span></h1>
-        <p class="hero-lead">Собери все регулярные платежи в одном месте. Следи за продлениями, считай реальные расходы и решай, за что стоит платить дальше.</p>
-        <div class="hero-actions">
-            <a href="{% url 'signup' %}" class="btn btn-primary btn-lg">Создать аккаунт <span aria-hidden="true">↗</span></a>
-            <a href="{% url 'login' %}" class="btn btn-ghost btn-lg">Уже с нами? Войти</a>
-        </div>
-        <div class="hero-proof"><span class="proof-check">✓</span> Без привязки банковской карты и доступа к банковским счетам</div>
-        <div class="hero-highlights">
-            <div class="hero-highlight">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
-                <span>Все платежи на виду</span>
-            </div>
-            <div class="hero-highlight">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg>
-                <span>Никаких сюрпризов</span>
-            </div>
-            <div class="hero-highlight">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6m0 12h16M8 14l3-3 2.5 2 5-6"/></svg>
-                <span>Понятная аналитика</span>
-            </div>
-        </div>
-    </div>
-
-    <div class="hero-stage reveal reveal-delay-1" aria-label="Пример интерфейса SubWatch">
-        <div class="stage-ambient"></div>
-        <div class="stage-window">
-            <div class="stage-window-top">
-                <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                <span class="stage-window-label">SUBWATCH / OVERVIEW</span>
-                <span class="live-chip"><i></i> ДЕМО-ЭКРАН</span>
-            </div>
-            <div class="stage-greeting">
-                <strong>Твой финансовый обзор</strong>
-                <span>ПРИМЕР ДАННЫХ</span>
-            </div>
-            <div class="stage-metrics">
-                <div class="stage-total-card">
-                    <div class="stage-total-top"><span>Расходы в месяц</span><span class="stage-total-tag">↗ Все подписки</span></div>
-                    <strong class="stage-total-value">€ 48,96</strong>
-                    <span class="stage-total-note">эквивалент активных платежей</span>
-                </div>
-                <div class="stage-mini-card">
-                    <span>Активные подписки</span>
-                    <strong>06</strong>
-                </div>
-                <div class="stage-mini-card">
-                    <span>Следующее списание</span>
-                    <strong>Завтра</strong>
-                </div>
-            </div>
-            <div class="stage-service-list">
-                <div class="stage-service-list-head"><span>Твои сервисы</span><span>ПЛАТЁЖ / МЕС.</span></div>
-                <div class="stage-service-row">
-                    <span class="stage-service-avatar stage-service-avatar--violet">S</span>
-                    <span class="stage-service-copy"><strong>Spotify Premium</strong><small>Музыка · Активна</small></span>
-                    <strong class="stage-service-price">€ 10,99</strong>
-                </div>
-                <div class="stage-service-row">
-                    <span class="stage-service-avatar stage-service-avatar--red">N</span>
-                    <span class="stage-service-copy"><strong>Netflix</strong><small>Кино и сериалы · Активна</small></span>
-                    <strong class="stage-service-price">€ 13,99</strong>
-                </div>
-                <div class="stage-service-row">
-                    <span class="stage-service-avatar stage-service-avatar--blue">Y</span>
-                    <span class="stage-service-copy"><strong>YouTube Premium</strong><small>Видео · Активна</small></span>
-                    <strong class="stage-service-price">€ 12,99</strong>
-                </div>
-            </div>
-        </div>
-        <div class="stage-floating-note stage-floating-note--top">
-            <span class="stage-note-icon">◷</span>
-            <span class="stage-note-copy"><strong>Списание уже близко</strong><small>Напоминание за 1 день</small></span>
-        </div>
-        <div class="stage-floating-note stage-floating-note--bottom">
-            <span class="stage-note-icon">↗</span>
-            <span class="stage-note-copy"><strong>Расходы в одном месте</strong><small>Месяц · Год · Категории</small></span>
-        </div>
+<section class="project-intro">
+    <div class="section-kicker">УЧЕБНЫЙ ВЕБ-ПРОЕКТ</div>
+    <h1>SubWatch — учёт подписок и регулярных платежей</h1>
+    <p>Приложение помогает вести список подписок, контролировать даты списаний и оценивать расходы за месяц и год. Данные каждой учётной записи хранятся отдельно.</p>
+    <p class="project-intro-note">Проект разработан на Django. Основной акцент — на работе с данными, расчётах и пользовательских сценариях.</p>
+    <div class="hero-actions project-actions">
+        <a href="{% url 'signup' %}" class="btn btn-primary">Создать аккаунт</a>
+        <a href="{% url 'login' %}" class="btn btn-ghost">Войти</a>
     </div>
 </section>
 
-<section class="landing-features reveal" id="features">
-    <div class="landing-section-heading">
-        <div>
-            <div class="section-kicker">ВСЁ ПО ПОЛОЧКАМ</div>
-            <h2>Меньше ручного контроля.<br>Больше ясности.</h2>
-        </div>
-        <p>SubWatch помогает увидеть полную картину регулярных расходов — без таблиц, заметок и поиска дат в разных приложениях.</p>
+<section class="project-section" id="features">
+    <div class="project-section-heading">
+        <div class="section-kicker">ФУНКЦИОНАЛЬНЫЕ ВОЗМОЖНОСТИ</div>
+        <h2>Что реализовано</h2>
+        <p>Основные разделы приложения и доступные действия.</p>
     </div>
+
     <div class="feature-grid">
-        <article class="feature-card reveal">
-            <span class="feature-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18.5h16M6 15l4-4 3 2.5L19 7"/><path d="M15 7h4v4"/></svg>
-            </span>
-            <h3>Один взгляд на расходы</h3>
-            <p>Месячный эквивалент, прогноз на год и стоимость подписок в разных валютах.</p>
+        <article class="feature-card">
+            <span class="feature-icon">01</span>
+            <h3>Управление подписками</h3>
+            <p>Добавление, редактирование и удаление записей. Для каждой подписки задаются сервис, категория, стоимость, валюта, период оплаты и дата следующего списания. Подписку можно приостановить и возобновить.</p>
         </article>
-        <article class="feature-card reveal reveal-delay-1">
-            <span class="feature-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>
-            </span>
-            <h3>Продления без сюрпризов</h3>
-            <p>Календарь ближайших списаний и напоминания, чтобы успеть принять решение.</p>
+        <article class="feature-card">
+            <span class="feature-icon">02</span>
+            <h3>Платежи и напоминания</h3>
+            <p>Запись фактических платежей, просмотр истории оплат и изменений стоимости. Для подписок можно настроить напоминания за выбранное количество дней до списания.</p>
         </article>
-        <article class="feature-card reveal reveal-delay-2">
-            <span class="feature-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16h15M8 15l3-3 2.5 2 4.5-6"/></svg>
-            </span>
-            <h3>История и аналитика</h3>
-            <p>Фактические платежи, изменения тарифов и категории — всё сохраняется в истории.</p>
+        <article class="feature-card">
+            <span class="feature-icon">03</span>
+            <h3>Расчёты и аналитика</h3>
+            <p>Расчёт месячных расходов и годового прогноза, пересчёт валют по справочным курсам, графики платежей по месяцам и категориям, список наиболее затратных сервисов.</p>
         </article>
     </div>
+    <p class="project-tech-note">Дополнительно реализован REST API для работы с подписками, платежами и категориями. Доступ к пользовательским данным ограничен владельцем учётной записи.</p>
 </section>
 
-<section class="landing-cta reveal">
-    <div>
-        <div class="section-kicker">НАЧНИ СЕГОДНЯ</div>
-        <h2>Пора узнать, сколько стоят все твои «всего € 9,99».</h2>
-        <p>Добавь подписки и посмотри на свои расходы по-новому.</p>
+<section class="project-workflow">
+    <div class="project-section-heading">
+        <div class="section-kicker">СЦЕНАРИЙ РАБОТЫ</div>
+        <h2>Как пользоваться приложением</h2>
     </div>
-    <a href="{% url 'signup' %}" class="btn btn-primary btn-lg">Попробовать SubWatch <span aria-hidden="true">↗</span></a>
+    <ol>
+        <li>Создать учётную запись или войти в существующую.</li>
+        <li>Добавить подписки и указать стоимость, периодичность и дату списания.</li>
+        <li>Отмечать платежи, настраивать напоминания и анализировать расходы.</li>
+    </ol>
 </section>
 {% endblock %}
