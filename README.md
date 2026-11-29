@@ -15,7 +15,9 @@
 - история платежей и изменений стоимости;
 - аналитика по месяцам и категориям на Pandas + Chart.js;
 - Django Admin для всех предметных моделей;
-- REST API с авторизацией, пагинацией, поиском и изоляцией пользовательских данных.
+- REST API с авторизацией, пагинацией, поиском и изоляцией пользовательских данных;
+- фирменный тёмный интерфейс SubWatch с собственным SVG-логотипом и favicon;
+- адаптивные экраны, мягкие анимации появления и счётчики с поддержкой `prefers-reduced-motion`.
 
 ## Технологии
 
@@ -23,8 +25,12 @@
 - Django 5.2 LTS
 - SQLite (локально) / PostgreSQL (через `DATABASE_URL`)
 - Requests, Frankfurter API v2, Pandas, Django REST Framework 3.18
-- Bootstrap 5, Chart.js, собственные CSS/JavaScript
+- Bootstrap 5, Chart.js, собственная дизайн-система CSS и JavaScript-анимации
 - WhiteNoise для статических файлов
+
+## Интерфейс и визуальная система
+
+SubWatch использует собственную графитовую палитру с лаймовым акцентом. Логотип и favicon хранятся в SVG (`static/img/subwatch-mark.svg`, `static/favicon.svg`), стили вынесены в `static/css/brand.css`, а небольшие интерфейсные анимации — в `static/js/brand.js`. Основная логика навигации и AJAX-действий остаётся в `static/js/app.js`. Анимации учитывают системную настройку `prefers-reduced-motion`.
 
 ## Локальный запуск (macOS / Linux)
 
