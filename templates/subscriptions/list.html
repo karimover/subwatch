@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}Мои подписки — SubWatch{% endblock %}
 {% block content %}
-<div class="page-heading heading-with-action reveal">
+<div class="page-heading heading-with-action">
     <div>
         <div class="section-kicker">ТВОИ ЦИФРОВЫЕ СЕРВИСЫ</div>
         <h1>Подписки</h1>
@@ -10,7 +10,7 @@
     <a class="btn btn-primary" href="{% url 'subscription_create' %}"><span aria-hidden="true">＋</span> Добавить подписку</a>
 </div>
 
-<section class="panel list-panel reveal">
+<section class="panel list-panel">
     <div class="list-toolbar-meta">
         <span><i></i> ТВОЙ СПИСОК</span>
         <strong>{{ subscriptions|length }} {% if subscriptions|length == 1 %}сервис{% elif subscriptions|length > 1 and subscriptions|length < 5 %}сервиса{% else %}сервисов{% endif %}</strong>
