@@ -15,7 +15,7 @@ from .forms import (
     SubscriptionForm,
 )
 from .models import PriceChange, Reminder, Subscription
-from .services import create_payment
+from .services import attach_currency_equivalents, create_payment
 
 
 @login_required
@@ -34,12 +34,18 @@ def subscription_list(request):
         if category:
             subscriptions = subscriptions.filter(category=category)
 
+    preference, _ = UserPreference.objects.get_or_create(
+        user=request.user, defaults={"default_currency": settings.BASE_CURRENCY}
+    )
+    subscriptions = attach_currency_equivalents(subscriptions, preference.default_currency)
+
     return render(
         request,
         "subscriptions/list.html",
         {
             "subscriptions": subscriptions,
             "filter_form": filter_form,
+            "base_currency": preference.default_currency,
         },
     )
 
@@ -67,7 +73,18 @@ def subscription_detail(request, pk):
     subscription = get_object_or_404(
         Subscription.objects.select_related("category"), pk=pk, user=request.user
     )
-    payments = subscription.payments.all()[:12]
+    preference, _ = UserPreference.objects.get_or_create(
+        user=request.user, defaults={"default_currency": settings.BASE_CURRENCY}
+    )
+    subscription = attach_currency_equivalents(
+        [subscription],
+        preference.default_currency,
+        amount_fields=("amount", "monthly_amount", "annual_amount"),
+    )[0]
+    payments = attach_currency_equivalents(
+        subscription.payments.all()[:12],
+        preference.default_currency,
+    )
     price_changes = subscription.price_changes.all()[:8]
     reminders = subscription.reminders.all()
     configured_reminders = set(reminders.values_list("days_before", flat=True))
@@ -80,6 +97,7 @@ def subscription_detail(request, pk):
         {
             "subscription": subscription,
             "payments": payments,
+            "base_currency": preference.default_currency,
             "price_changes": price_changes,
             "reminders": reminders,
             "payment_form": PaymentForm(
