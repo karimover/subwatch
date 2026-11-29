@@ -73,9 +73,9 @@
     const categoryLabels = JSON.parse(document.getElementById('category-labels').textContent);
     const categoryValues = JSON.parse(document.getElementById('category-values').textContent);
     const currency = '{{ analytics.currency|escapejs }}';
-    const textColor = '#91a08d';
-    const gridColor = 'rgba(214, 234, 207, .075)';
-    const palette = ['#c5f36b', '#8bd6a3', '#b9a1ee', '#e7c57e', '#75bde0', '#e49a9c', '#9caa95'];
+    const textColor = '#68727f';
+    const gridColor = '#e7e9ed';
+    const palette = ['#b7283c', '#58738f', '#5b8b78', '#c18b42', '#8375a8', '#7d8c96', '#d18b96'];
 
     Chart.defaults.color = textColor;
     Chart.defaults.font.family = 'Inter, sans-serif';
@@ -84,10 +84,6 @@
     Chart.defaults.plugins.legend.labels.boxWidth = 7;
 
     const monthlyCanvas = document.getElementById('monthlyChart');
-    const monthlyContext = monthlyCanvas.getContext('2d');
-    const monthlyGradient = monthlyContext.createLinearGradient(0, 0, 0, 280);
-    monthlyGradient.addColorStop(0, 'rgba(197, 243, 107, .9)');
-    monthlyGradient.addColorStop(1, 'rgba(108, 153, 65, .26)');
 
     new Chart(monthlyCanvas, {
         type: 'bar',
@@ -96,26 +92,26 @@
             datasets: [{
                 label: `Расходы, ${currency}`,
                 data: monthly,
-                borderRadius: 8,
+                borderRadius: 4,
                 borderSkipped: false,
-                backgroundColor: monthlyGradient,
-                hoverBackgroundColor: '#d7ff8e',
+                backgroundColor: '#d8a0a8',
+                hoverBackgroundColor: '#b7283c',
                 maxBarThickness: 42,
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            animation: { duration: 950, easing: 'easeOutQuart' },
+            animation: false,
             plugins: {
                 legend: { display: false },
                 tooltip: {
-                    backgroundColor: '#1a241b',
-                    borderColor: 'rgba(197,243,107,.2)',
+                    backgroundColor: '#ffffff',
+                    borderColor: '#dfe3e8',
                     borderWidth: 1,
-                    titleColor: '#eff7e9',
-                    bodyColor: '#c5f36b',
-                    padding: 12,
+                    titleColor: '#303943',
+                    bodyColor: '#59636f',
+                    padding: 10,
                     displayColors: false,
                     callbacks: { label: (ctx) => `${ctx.parsed.y.toFixed(2)} ${currency}` }
                 }
@@ -134,26 +130,26 @@
             datasets: [{
                 data: categoryValues,
                 backgroundColor: palette,
-                borderColor: '#111713',
-                borderWidth: 4,
-                hoverOffset: 8,
-                spacing: 3,
+                borderColor: '#ffffff',
+                borderWidth: 2,
+                hoverOffset: 3,
+                spacing: 1,
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            cutout: '73%',
-            animation: { animateRotate: true, duration: 1000, easing: 'easeOutQuart' },
+            cutout: '62%',
+            animation: false,
             plugins: {
-                legend: { position: 'bottom', labels: { color: textColor, padding: 19, usePointStyle: true, pointStyle: 'circle' } },
+                legend: { position: 'bottom', labels: { color: textColor, padding: 14, usePointStyle: true, pointStyle: 'circle' } },
                 tooltip: {
-                    backgroundColor: '#1a241b',
-                    borderColor: 'rgba(197,243,107,.2)',
+                    backgroundColor: '#ffffff',
+                    borderColor: '#dfe3e8',
                     borderWidth: 1,
-                    titleColor: '#eff7e9',
-                    bodyColor: '#c5f36b',
-                    padding: 12,
+                    titleColor: '#303943',
+                    bodyColor: '#59636f',
+                    padding: 10,
                     callbacks: { label: (ctx) => `${ctx.label}: ${ctx.parsed.toFixed(2)} ${currency}` }
                 }
             }
