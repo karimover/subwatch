@@ -55,7 +55,7 @@
                         <span class="category-dot" style="--category-color: {{ subscription.category.color }}"></span>
                         <span class="upcoming-name"><strong>{{ subscription.name }}</strong><small>{{ subscription.category.name }}</small></span>
                         <span class="upcoming-date">{% if subscription.days_until_payment < 0 %}Просрочено на {{ subscription.days_until_payment|stringformat:'d'|slice:'1:' }} дн.{% elif subscription.days_until_payment == 0 %}Сегодня{% elif subscription.days_until_payment == 1 %}Завтра{% else %}{{ subscription.next_payment_date|date:'d.m' }}{% endif %}</span>
-                        <span class="upcoming-amount-wrap"><strong class="upcoming-amount">{{ subscription.amount|floatformat:2 }} {{ subscription.currency }}</strong>{% if subscription.amount_in_base != None %}<small class="cell-muted">≈ {{ subscription.amount_in_base|floatformat:2 }} {{ summary.base_currency }}</small>{% endif %}</span>
+                        <span class="upcoming-amount-wrap"><strong class="upcoming-amount">{{ subscription.amount|floatformat:2 }} {{ subscription.currency }}</strong>{% if subscription.amount_in_base != None and subscription.currency != summary.base_currency %}<small class="cell-muted">≈ {{ subscription.amount_in_base|floatformat:2 }} {{ summary.base_currency }}</small>{% endif %}</span>
                     </a>
                 {% endfor %}
             </div>
@@ -93,7 +93,7 @@
                     <thead><tr><th>Сервис</th><th>Дата</th><th>Статус</th><th class="text-end">Сумма</th></tr></thead>
                     <tbody>
                     {% for payment in latest_payments %}
-                        <tr><td><a class="table-main-link" href="{% url 'subscription_detail' payment.subscription.pk %}">{{ payment.subscription.name }}</a></td><td>{{ payment.paid_at|date:'d.m.Y' }}</td><td><span class="status-pill status-{{ payment.status }}">{{ payment.get_status_display }}</span></td><td class="text-end fw-semibold">{{ payment.amount|floatformat:2 }} {{ payment.currency }}{% if payment.amount_in_base != None %}<small class="cell-muted">≈ {{ payment.amount_in_base|floatformat:2 }} {{ summary.base_currency }}</small>{% endif %}</td></tr>
+                        <tr><td><a class="table-main-link" href="{% url 'subscription_detail' payment.subscription.pk %}">{{ payment.subscription.name }}</a></td><td>{{ payment.paid_at|date:'d.m.Y' }}</td><td><span class="status-pill status-{{ payment.status }}">{{ payment.get_status_display }}</span></td><td class="text-end fw-semibold">{{ payment.amount|floatformat:2 }} {{ payment.currency }}{% if payment.amount_in_base != None and payment.currency != summary.base_currency %}<small class="cell-muted">≈ {{ payment.amount_in_base|floatformat:2 }} {{ summary.base_currency }}</small>{% endif %}</td></tr>
                     {% endfor %}
                     </tbody>
                 </table>
