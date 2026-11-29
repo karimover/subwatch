@@ -4,7 +4,7 @@
 <div class="page-heading reveal">
     <div class="section-kicker">ФИНАНСОВАЯ КАРТИНА</div>
     <h1>Аналитика расходов</h1>
-    <p>История реальных платежей и то, как распределяются регулярные расходы в {{ analytics.currency }}.</p>
+    <p>История оплаченных подписок. Суммы приведены к {{ analytics.currency }} по доступным справочным курсам.</p>
 </div>
 
 <div class="stats-grid analytics-stats">
@@ -57,7 +57,7 @@
     <div class="panel empty-state analytics-empty reveal">
         <span>▥</span>
         <h3>Для аналитики пока недостаточно данных</h3>
-        <p>Добавь подписки и записывай фактические платежи. После этого здесь появятся графики расходов.</p>
+        {% if analytics.unconverted_currencies %}<p>Не удалось пересчитать платежи из валют: {{ analytics.unconverted_currencies|join:', ' }}. Проверь доступность справочных курсов.</p>{% else %}<p>Добавь подписки и записывай фактические платежи. После этого здесь появятся графики расходов.</p>{% endif %}
         <a class="btn btn-primary" href="{% url 'subscription_list' %}">Перейти к подпискам</a>
     </div>
 {% endif %}
