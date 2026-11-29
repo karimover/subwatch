@@ -2,12 +2,16 @@
 
 После первого локального запуска или деплоя сохраните сюда 2–3 настоящих скриншота приложения:
 
-1. `dashboard<img width="1439" height="810" alt="Снимок экрана — 2026-11-29 в 20 48 45" src="https://github.com/user-attachments/assets/61d76b3d-3d9a-4f36-a81c-ab1169001c76" />
+1. 
 .png` — панель управления с месячным эквивалентом и ближайшими списаниями.
 2. `subscriptions.png` — список подписок с категориями, датами и статусами.
 3. `analytics.png` — графики платежей по месяцам и категориям.
 
 Не заменяйте реальные скриншоты мокапами: материалы должны отражать работающий интерфейс текущей версии.
+
+<img width="1440" height="808" alt="Снимок экрана — 2026-11-29 в 20 50 08" src="https://github.com/user-attachments/assets/b3609847-2ffd-44cd-bc84-96d4fb55ce76" />
+
+
 <img width="1440" height="813" alt="Снимок экрана — 2026-11-29 в 20 49 05" src="https://github.com/user-attachments/assets/c662f48f-dd9b-44d6-88b8-5693ad2ad7d8" />
 <img width="1440" height="806" alt="Снимок экрана — 2026-11-29 в 20 49 21" src="https://github.com/user-attachments/assets/6311f558-9ab4-4a98-b5a6-642de58cbe5f" />
 
